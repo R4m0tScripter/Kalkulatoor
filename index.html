@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Segoe UI, Arial, sans-serif;
+      background: #202020;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      width: 320px;
+      background: #2b2b2b;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .titlebar {
+      background: #1f1f1f;
+      color: white;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: bold;
+      position: relative;
+    }
+    .menu {
+      cursor: pointer;
+      font-size: 18px;
+      user-select: none;
+    }
+    .menu-options {
+      display: none;
+      position: absolute;
+      top: 30px;
+      right: 10px;
+      background: #333;
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .menu-options button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      cursor: pointer;
+      text-align: left;
+      width: 170px;
+    }
+    .menu-options button:hover {
+      background: #444;
+    }
+    .display {
+      background: #1a1a1a;
+      color: white;
+      text-align: right;
+      padding: 15px;
+      font-size: 28px;
+      min-height: 60px;
+      max-height: 120px;
+      overflow-y: auto;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    button {
+      padding: 20px;
+      font-size: 18px;
+      border: 1px solid #333;
+      background: #2d2d2d;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #3d3d3d;
+    }
+    .span-2 {
+      grid-column: span 2;
+    }
+    .advanced {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      background: #252525;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="titlebar">
+      <div>Renaisans X</div>
+      <div class="menu">三</div>
+      <div class="menu-options" id="menuOptions">
+        <button onclick="enableAdvanced()">Enable Advanced Mode</button>
+        <button onclick="disableAdvanced()">D1sable Advanced Mode</button>
+      </div>
+    </div>
+    <div class="display" id="display"></div>
+
+    <div class="buttons">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('×')">×</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <button class="span-2" onclick="clearDisplay()">C</button>
+      <button class="span-2" onclick="deleteLast()">⌫</button>
+    </div>
+
+    <div class="advanced" id="advancedButtons">
+      <button onclick="square()">x²</button>
+      <button onclick="sqrt()">√</button>
+      <button onclick="factorial()">n!</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const menu = document.querySelector('.menu');
+    const menuOptions = document.getElementById('menuOptions');
+    const advanced = document.getElementById('advancedButtons');
+
+    function appendValue(value) {
+      display.textContent += value;
+    }
+
+    function clearDisplay() {
+      display.textContent = '';
+    }
+
+    function deleteLast() {
+      display.textContent = display.textContent.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        let expr = display.textContent.replace(/×/g, "*").replace(/÷/g, "/");
+        display.textContent = eval(expr);
+      } catch {
+        display.textContent = '';
+      }
+    }
+
+    function square() {
+      try {
+        let expr = display.textContent.replace(/×/g, "*").replace(/÷/g, "/");
+        display.textContent = Math.pow(eval(expr), 2);
+      } catch {
+        display.textContent = 'th0LO1';
+      }
+    }
+
+    function sqrt() {
+      try {
+        let expr = display.textContent.replace(/×/g, "*").replace(/÷/g, "/");
+        display.textContent = Math.sqrt(eval(expr));
+      } catch {
+        display.textContent = 'error bengak';
+      }
+    }
+
+    function factorial() {
+      try {
+        let expr = display.textContent.replace(/×/g, "*").replace(/÷/g, "/");
+        let n = parseInt(eval(expr));
+        if (n < 0) {
+          display.textContent = 'Error';
+          return;
+        }
+        let result = 1;
+        for (let i = 1; i <= n; i++) {
+          result *= i;
+        }
+        display.textContent = result;
+      } catch {
+        display.textContent = 'Error';
+      }
+    }
+
+    menu.addEventListener('click', () => {
+      menuOptions.style.display = menuOptions.style.display === 'block' ? 'none' : 'block';
+    });
+
+    function enableAdvanced() {
+      advanced.style.display = 'grid';
+      menuOptions.style.display = 'none';
+    }
+
+    function disableAdvanced() {
+      advanced.style.display = 'none';
+      menuOptions.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
